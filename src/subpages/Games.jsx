@@ -5,7 +5,7 @@ import FilterPanel from "../components/FilterPanel.jsx";
 import GamesGrid from "../components/GamesGrid.jsx";
 import axios from "axios";
 import { URL } from "../config";
-
+console.log('url', URL)
 const Games = () => {
   const [list, setList] = useState([]);
   const [message, setMessage] = useState("Hot");

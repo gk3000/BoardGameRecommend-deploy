@@ -7,7 +7,13 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 //================ CORS ================================
 const cors = require("cors");
-app.use(cors());
+app.use(cors({
+   origin: "*",
+  methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization", "Accept", "X-Requested-With"],
+  preflightContinue: false,
+  optionsSuccessStatus: 204
+}));
 // =============== DATABASE CONNECTION =====================
 const mongoose = require("mongoose");
 // to print incoming requests from mongoose in the terminal
@@ -35,7 +41,7 @@ module.exports = app;
 
 if (process.env.NODE_ENV !== 'production') {
 
-   // Serve static files from the dist directory
+  // Serve static files from the dist directory
   app.use(express.static("dist"));
   // Serve index.html for all other requests
   app.get("/{*splat}", (req, res) => {
@@ -43,7 +49,5 @@ if (process.env.NODE_ENV !== 'production') {
   });
   // Start the server
   app.listen(port, () => console.log("🚀 Listening on port: " + port + " 🚀"));
-
-app.listen(port, () => console.log(`server listening on port ${port}`));
-
 }
+
