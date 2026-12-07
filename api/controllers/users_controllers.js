@@ -1,7 +1,7 @@
-const User = require("../models/users_models.js");
-const argon2 = require("argon2");
-const jwt = require("jsonwebtoken");
-const validator = require("validator");
+import User from "../models/users_models.js";
+import argon2 from "argon2";
+import jwt from "jsonwebtoken";
+import validator from "validator";
 const jwt_secret = process.env.JWT_SECRET;
 
 const register = async (req, res) => {
@@ -75,4 +75,4 @@ const verify_token = (req, res) => {
   });
 };
 
-module.exports = { register, login, verify_token };
+export default { register, login, verify_token };

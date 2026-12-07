@@ -1,5 +1,5 @@
 // Import your server main file
-const app = require('./index');
+import app from './index';
 
 // Export a serverless function handler
 module.exports = (req, res) => {

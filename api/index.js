@@ -1,12 +1,12 @@
-const express = require("express");
+import express from "express";
 const app = express();
 const port = process.env.port || 3040;
-require("dotenv").config();
+import "dotenv/config";
 //================ Enabling express to use body of the request ================================
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 //================ CORS ================================
-const cors = require("cors");
+import cors from "cors";
 app.use(cors({
    origin: "*",
   methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
@@ -15,7 +15,7 @@ app.use(cors({
   optionsSuccessStatus: 204
 }));
 // =============== DATABASE CONNECTION =====================
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
 // to print incoming requests from mongoose in the terminal
 mongoose.set("debug", true);
 async function connecting() {
@@ -31,13 +31,17 @@ async function connecting() {
 connecting();
 
 // =============== ROUTES ==============================
-app.use("/api/users", require("./routes/users_routes"));
-app.use("/api/games", require("./routes/games_routes"));
-app.use("/api/favourites", require("./routes/favourites_routes"));
-// app.use("/import", require("./controllers/games_to_DB"));
+import usersRoutes from "./routes/users_routes.js";
+import gamesRoutes from "./routes/games_routes.js";
+import favouritesRoutes from "./routes/favourites_routes.js";
+
+app.use("/api/users", usersRoutes);
+app.use("/api/games", gamesRoutes);
+app.use("/api/favourites", favouritesRoutes);
+// app.use("/import", import("./controllers/games_to_DB"));
 // =============== START SERVER =====================
 // Export the Express API to be available for the serverless function handler
-module.exports = app;
+export default app;
 
 if (process.env.NODE_ENV !== 'production') {
 
